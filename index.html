@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pantheon – Teach what you know</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f6;--card:#fff;--ink:#14213d;--mute:#5b6478;--line:#dde2e8;--acc:#1f6f64;--accink:#fff;--brass:#a9812f;--soft:#e4f0ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#161e33;--ink:#e8ecf5;--mute:#98a2b8;--line:#27314b;--acc:#4fb3a3;--accink:#08201c;--brass:#d2a94f;--soft:#12302d}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#161e33;--ink:#e8ecf5;--mute:#98a2b8;--line:#27314b;--acc:#4fb3a3;--accink:#08201c;--brass:#d2a94f;--soft:#12302d}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,5.5vw,3.8rem)}h2{font-size:1.7rem}h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--acc)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{font-family:Newsreader,serif;font-weight:600;font-size:1.5rem;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo svg{width:26px;height:26px}
+nav a{color:var(--mute);text-decoration:none;font-weight:500;padding:6px 10px;border-radius:6px}
+nav a.on,nav a:hover{color:var(--ink);background:var(--soft)}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:8px;padding:10px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:6px 12px;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 40px}
+.hero p{font-size:1.15rem;color:var(--mute)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.lesson-prev{list-style:none;margin:0;padding:0}
+.lesson-prev li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.lesson-prev li:last-child{border:0}
+.ic{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:.8rem;flex:none;color:var(--acc);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0 48px}
+.two ul{padding-left:1.1em;margin:0}.two li{margin-bottom:.5em}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.price{font-family:Newsreader,serif;font-size:1.4rem;color:var(--brass);font-weight:600}
+.tag{font-size:.82rem;color:var(--mute)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:28px 0 60px}
+.side .panel{padding:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.mod{font-weight:600;font-size:.9rem;color:var(--mute);margin:14px 0 4px}
+.item{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px;align-items:center}
+.item:hover{background:var(--soft)}.item.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--acc)}
+.item .ic{width:24px;height:24px;font-size:.7rem}.item.done .ic{background:var(--acc);color:var(--accink)}
+.screen{aspect-ratio:16/9;background:linear-gradient(135deg,#14213d,#1f6f64);border-radius:10px;display:grid;place-items:center;color:#fff;margin-bottom:16px;text-align:center;padding:16px}
+.play{width:64px;height:64px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.15);color:#fff;font-size:1.4rem}
+.cm{border-top:1px solid var(--line);padding:12px 0}
+.cm b{font-size:.95rem}.cm .by{background:var(--brass);color:#fff;border-radius:4px;font-size:.72rem;padding:1px 6px;margin-left:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:.92rem}
+.steps{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.steps span{flex:1;min-width:90px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:.85rem;color:var(--mute);background:var(--card)}
+.steps span.on{border-color:var(--acc);color:var(--ink);font-weight:600}.steps span.ok{background:var(--soft)}
+.lrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lrow span:nth-child(2){flex:1}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.6);display:grid;place-items:center;z-index:20;padding:20px}
+.modal .panel{max-width:420px;width:100%}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:30}
+.pill{display:inline-block;background:var(--soft);color:var(--acc);border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:600}
+.ed{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}.prev{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-bottom:24px}.recv{width:100%;max-height:300px;background:#000;border-radius:8px}
+.vwrap{position:relative;border-radius:10px;overflow:hidden;background:#000;margin-bottom:10px}.vwrap video{width:100%;display:block;max-height:420px}
+.vwrap:not(.ai) .cap,.vwrap:not(.ai) .lt,.vwrap:not(.ai) .chip{display:none}.cap:empty{display:none}
+.vwrap.ai::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(20,33,61,.55));pointer-events:none}
+.vwrap .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:52px;max-width:90%;background:rgba(0,0,0,.72);color:#fff;padding:4px 12px;border-radius:6px;text-align:center;z-index:2}
+.vwrap .lt{position:absolute;top:14px;left:14px;background:#1f6f64;color:#fff;padding:6px 12px;border-left:4px solid #d2a94f;font-weight:600;transition:opacity .4s;z-index:2}
+.vwrap .chip{position:absolute;top:14px;right:14px;background:#a9812f;color:#fff;padding:4px 12px;border-radius:20px;font-weight:600;transition:opacity .4s;z-index:2}
+.bar i.run{animation:run 2.6s linear forwards}@keyframes run{from{width:0}to{width:100%}}
+.gp{border-radius:10px;overflow:hidden;color:#fff;margin-bottom:10px}.gs{aspect-ratio:16/9;padding:6% 8%;display:flex;flex-direction:column;justify-content:center}
+.gs h2,.gs h3{color:#fff}.gs h2{font-size:clamp(1.5rem,4vw,2.6rem)}.gs h3{font-size:clamp(1.2rem,3vw,1.9rem)}.gs ul{margin:0;padding-left:1.2em;font-size:clamp(.85rem,1.8vw,1.15rem)}.gs li{margin-bottom:.4em}
+.gcap{background:rgba(0,0,0,.35);padding:8px 16px;font-size:.9rem;min-height:2.4em}.gc{display:flex;gap:8px;align-items:center;padding:10px 12px;background:rgba(0,0,0,.35)}.gc .tag{color:#fff;margin-left:auto}.gc .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.gp.th-indigo{background:linear-gradient(135deg,#14213d,#2c3e75)}.gp.th-forest{background:linear-gradient(135deg,#0f3d36,#1f6f64)}.gp.th-plum{background:linear-gradient(135deg,#3b1d5a,#6a3a99)}.gp.th-dark{background:linear-gradient(135deg,#0b0f1a,#273244)}.gp.th-warm{background:linear-gradient(135deg,#7a3010,#a8541a)}
+.gbox{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+@media(max-width:800px){.prev{grid-template-columns:1fr}}
+@media(max-width:800px){.hero,.two,.layout{grid-template-columns:1fr}.hero{padding-top:32px}nav a{padding:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 16 4l13 7z"/><path d="M7 13v11M13 13v11M19 13v11M25 13v11M4 27h24"/></svg>Pantheon</a>
+<nav aria-label="Main"><a href="#home" id="n-home">Courses</a><a href="#learn" id="n-learn">My learning</a><a href="#create" id="n-create">Teach</a></nav>
+</div></header>
+<main class="wrap" id="app"></main>
+<div id="layer"></div>
+<script>
+const $=s=>document.querySelector(s);
+const ICON={video:"▶",live:"?",read:"¶",group:"◎"};
+const LABEL={video:"Video lesson",live:"Live Q&A",read:"Reading",group:"Breakout group"};
+let courses=[{id:1,title:"Preparing for Childbirth: A Midwife’s Guide",creator:"Hannah Reyes, RM",price:49,
+ blurb:"Twelve years of delivery-room experience, organised into a calm six-week path for first-time mothers and their partners.",
+ mods:[{t:"Week 1: What to expect",l:[{t:"How labour begins",k:"video",d:"14 min"},{t:"Your birth preferences",k:"read",d:"8 min"}]},
+ {t:"Week 2: Managing pain",l:[{t:"Breathing and positions",k:"video",d:"22 min"},{t:"Live Q&A with Hannah",k:"live",d:"Thu 7pm"},{t:"Meet your cohort",k:"group",d:"45 min"}]}]}];
+let enrolled=[],done={},cur={c:null,i:0},comments={},draft=null,step=0;
+const ME="You";
+function flat(c){return c.mods.flatMap(m=>m.l.map(l=>({...l,mod:m.t})))}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function home(){
+ $("#app").innerHTML=`<section class="hero"><div>
+ <h1>Turn what you know into a course people finish.</h1>
+ <p>Pantheon gives experts a guided way to build and sell a course, and gives learners a trusted place to study at their own pace, with the teacher a comment away.</p>
+ <div class="row"><a class="btn" href="#create" style="text-decoration:none">Start teaching</a><a class="btn ghost" href="#learn" style="text-decoration:none">See the learner view</a></div></div>
+ <div class="panel"><h3>${esc(courses[0].title)}</h3><p class="tag">${esc(courses[0].creator)}</p>
+ <ul class="lesson-prev">${flat(courses[0]).map(l=>`<li><span class="ic">${ICON[l.k]}</span><span style="flex:1">${esc(l.t)}</span><span class="tag">${l.d}</span></li>`).join("")}</ul></div></section>
+ <section class="two"><div class="panel"><h3>For experts</h3><ul><li>A five-step builder walks you from idea to published course.</li><li>Mix videos, readings, live Q&amp;A and learner groups.</li><li>Set a price; we handle payment and your payouts.</li><li>Answer questions on each lesson where learners ask them.</li></ul></div>
+ <div class="panel"><h3>For learners</h3><ul><li>Every lesson in one clear list, with your progress saved.</li><li>Go at your pace; pick up where you stopped.</li><li>Ask the teacher directly, under the lesson.</li><li>Join small breakout groups with others on the course.</li></ul></div></section>
+ <h2>Courses on Pantheon</h2><div class="cat">${courses.map(c=>`<article class="panel"><h3>${esc(c.title)}</h3><p class="tag">${esc(c.creator)} · ${flat(c).length} lessons</p><p>${esc(c.blurb)}</p>
+ <div class="row" style="align-items:center;justify-content:space-between"><span class="price">${priceLine(c)}</span>${enrolled.includes(c.id)?`<button class="btn sm" onclick="openCourse(${c.id})">Continue</button>`:`<button class="btn sm" onclick="checkout(${c.id})">Enrol</button>`}</div></article>`).join("")}</div><div style="height:60px"></div>`;
+}
+function checkout(id){
+ const c=courses.find(x=>x.id==id);
+ $("#layer").innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="Checkout"><div class="panel"><h3>Enrol in ${esc(c.title)}</h3>
+ <p class="tag">Demo checkout: no real payment is taken.</p>
+ <label for="em">Email</label><input type="text" id="em" placeholder="you@example.com">
+ <label for="cd">Card number</label><input type="text" id="cd" placeholder="4242 4242 4242 4242">
+ <p style="margin-top:14px"><b>${priceLine(c)}</b> · 14-day refund</p>
+ <div class="row"><button class="btn" onclick="pay(${id})">Pay £${c.price}</button><button class="btn ghost" onclick="$('#layer').innerHTML=''">Cancel</button></div></div></div>`;
+ $("#em").focus();
+}
+function pay(id){$("#layer").innerHTML="";if(!enrolled.includes(id))enrolled.push(id);toast("Payment received. Welcome to the course.");openCourse(id)}
+function openCourse(id){cur={c:id,i:cur.c==id?cur.i:0};location.hash="learn";learn()}
+
+function learn(){
+ if(!enrolled.length){$("#app").innerHTML=`<div class="panel" style="margin:40px 0"><h2>No courses yet</h2><p>Enrol in a course to see your lessons, progress and groups here.</p><a class="btn" href="#home" style="text-decoration:none">Browse courses</a></div>`;return}
+ if(!cur.c)cur.c=enrolled[0];
+ const c=courses.find(x=>x.id==cur.c),L=flat(c),d=done[c.id]||(done[c.id]=[]),pct=Math.round(d.length/L.length*100),l=L[cur.i];
+ let n=0;
+ const side=c.mods.map(m=>`<div class="mod">${esc(m.t)}</div>`+m.l.map(x=>{const i=n++;return `<button class="item ${i==cur.i?"on":""} ${d.includes(i)?"done":""}" onclick="cur.i=${i};learn()"><span class="ic">${d.includes(i)?"✓":ICON[x.k]}</span><span style="flex:1"><span style="display:block">${esc(x.t)}</span><span class="tag">${LABEL[x.k]} · ${x.d}</span></span></button>`}).join("")).join("");
+ const key=c.id+":"+cur.i,cm=comments[key]||[];
+ let body="";
+ if(l.k=="video")body=`<div class="screen"><div><button class="play" aria-label="Play video" onclick="toast('Demo: video would play here')">▶</button><p style="margin:12px 0 0">${esc(l.t)} · ${l.d}</p></div></div><p>Watch at your own pace. Pause and rewind as often as you like; your place is saved.</p>`;
+ else if(l.k=="read")body=`<div class="panel"><p>This written lesson sits beside the videos so you can revisit key points quickly. Teachers can add headings, checklists and images here.</p><p><b>Go further</b></p><ul><li><a href="#learn" onclick="return false">Suggested reading list</a></li><li><a href="#learn" onclick="return false">Local antenatal services</a></li></ul></div>`;
+ else if(l.k=="live")body=`<div class="panel"><span class="pill">${l.d}</span><h3 style="margin-top:10px">Live Q&amp;A with ${esc(c.creator.split(",")[0])}</h3><p>Bring your questions. Post them below beforehand and the teacher will answer them first. A recording is added afterwards.</p><button class="btn" onclick="toast('Reminder set')">Remind me</button></div>`;
+ else body=`<div class="panel"><span class="pill">${l.d}</span><h3 style="margin-top:10px">Breakout group</h3><p>Small groups of five, matched by due date. Four learners are in the room now.</p><div class="row"><button class="btn" onclick="toast('Demo: you would join a video room')">Join a group</button><button class="btn ghost" onclick="toast('Your intro was posted')">Post an introduction</button></div></div>`;
+ body=lessonBody(l,c)||body;
+ $("#app").innerHTML=`<div class="layout"><aside class="side"><div class="panel"><b>${esc(c.title)}</b><div class="bar"><i style="width:${pct}%"></i></div><span class="tag">${pct}% complete · ${d.length} of ${L.length} lessons</span>${side}</div></aside>
+ <section><p class="tag" style="margin:0">${esc(l.mod)}</p><h2>${esc(l.t)}</h2>${body}
+ <div class="row" style="margin:16px 0"><button class="btn" onclick="complete()" ${d.includes(cur.i)?"disabled":""}>${d.includes(cur.i)?"Completed":"Mark complete"}</button>${cur.i<L.length-1?`<button class="btn ghost" onclick="cur.i++;learn()">Next lesson</button>`:""}</div>
+ <h3>Questions and comments</h3><label for="nc" class="tag">Ask ${esc(c.creator.split(",")[0])} or the group</label><textarea id="nc" rows="2" placeholder="Write a comment"></textarea><div style="margin-top:8px"><button class="btn sm" onclick="addC('${key}')">Post comment</button></div>
+ <div>${cm.map(x=>`<div class="cm"><b>${esc(x.n)}</b>${x.t?'<span class="by">Teacher</span>':""}<p style="margin:4px 0 0">${esc(x.m)}</p></div>`).join("")||'<p class="tag" style="margin-top:12px">No comments yet. Be the first to ask.</p>'}</div></section></div>`;
+ setupAll();
+}
+function complete(){const d=done[cur.c];if(!d.includes(cur.i))d.push(cur.i);toast("Lesson complete");learn()}
+function addC(k){const v=$("#nc").value.trim();if(!v)return;const c=courses.find(x=>x.id==cur.c);(comments[k]=comments[k]||[]).push({n:ME,m:v});
+ learn();setTimeout(()=>{comments[k].push({n:c.creator.split(",")[0],t:1,m:"Thanks for asking. I will answer this properly in the next Q&A session, and meanwhile the reading list above covers the basics."});if(location.hash=="#learn"&&cur.c==c.id)learn()},1400)}
+
+function create(){
+ if(!draft)draft={title:"",who:"",blurb:"",price:29,dur:6,unit:'weeks',model:'total',mods:[{t:"Module 1",l:[]}],name:""};
+ const S=["About","Curriculum","Contents","Price and payout","Preview","Publish"];
+ let h=`<div style="padding:32px 0 60px"><h1 style="font-size:2.2rem">Build your course</h1><div class="steps">${S.map((s,i)=>`<span class="${i==step?"on":i<step?"ok":""}">${i+1}. ${s}</span>`).join("")}</div><div class="panel">`;
+ if(step==0)h+=`<h3>Tell us about your course</h3><label for="d1">Your name and title</label><input type="text" id="d1" value="${esc(draft.name)}" placeholder="e.g. Hannah Reyes, RM" oninput="draft.name=this.value">
+ <label for="d2">Course title</label><input type="text" id="d2" value="${esc(draft.title)}" placeholder="e.g. Preparing for Childbirth" oninput="draft.title=this.value">
+ <label for="d3">Who is it for?</label><input type="text" id="d3" value="${esc(draft.who)}" placeholder="e.g. First-time mothers in their third trimester" oninput="draft.who=this.value">
+ <label for="d4">What will they be able to do afterwards?</label><textarea id="d4" rows="3" oninput="draft.blurb=this.value">${esc(draft.blurb)}</textarea>`;
+ if(step==1)h+=`<h3>Plan your lessons</h3><p class="tag">Start with the order a learner needs things in. Add a mix of formats to keep people engaged.</p>${draft.mods.map((m,mi)=>`<div style="margin-bottom:20px"><label for="m${mi}">Module name</label><input type="text" id="m${mi}" value="${esc(m.t)}" oninput="draft.mods[${mi}].t=this.value">
+ ${m.l.map((x,li)=>`<div class="lrow"><span class="ic">${ICON[x.k]}</span><span>${esc(x.t)} <span class="tag">· ${LABEL[x.k]}</span></span><button class="btn ghost sm" onclick="draft.mods[${mi}].l.splice(${li},1);create()" aria-label="Remove lesson">Remove</button></div>`).join("")}
+ <div class="row" style="margin-top:10px"><input type="text" id="t${mi}" placeholder="Lesson title" style="flex:2;min-width:140px"><select id="k${mi}" style="flex:1;min-width:130px"><option value="video">Video lesson</option><option value="read">Reading</option><option value="live">Live Q&amp;A</option><option value="group">Breakout group</option></select><button class="btn sm" onclick="addL(${mi})">Add lesson</button></div></div>`).join("")}
+ <button class="btn ghost" onclick="draft.mods.push({t:'Module '+(draft.mods.length+1),l:[]});create()">Add module</button>`;
+ if(step==2)h+=contentsHTML();
+ if(step==3)h+=`${priceHTML()}
+ <label for="b">Bank account for payouts</label><input type="text" id="b" placeholder="Demo only: nothing is stored">`;
+ if(step==4){h+=previewHTML();const n=draft.mods.reduce((a,m)=>a+m.l.length,0);h+=`<h3>${esc(draft.title||"Untitled course")}</h3><p class="tag">${esc(draft.name||"Your name")} · for ${esc(draft.who||"your learners")}</p><p>${esc(draft.blurb||"Add a short description in step 1.")}</p><p><b>${priceLine(draft)}</b> · ${n} lessons in ${draft.mods.length} modules</p>
+ <ul>${draft.mods.map(m=>`<li><b>${esc(m.t)}</b>: ${m.l.map(x=>esc(x.t)).join(", ")||"no lessons yet"}</li>`).join("")}</ul>`}
+ if(step==5)h+=`<h3>Ready to publish</h3><p>Your course will appear on Pantheon and learners can enrol straight away.</p>`;
+ h+=`<div class="row" style="margin-top:22px">${step>0?`<button class="btn ghost" onclick="step--;create()">Back</button>`:""}${step<5?`<button class="btn" onclick="nextStep()">Continue</button>`:`<button class="btn" onclick="publish()">Publish course</button>`}</div></div></div>`;
+ $("#app").innerHTML=h;setupAll();attachRec();
+}
+let pv=0,recState=null,recObj=null;
+const C=(mi,li)=>draft.mods[mi].l[li].c||(draft.mods[mi].l[li].c={});
+function has(l){const x=l.c||{};return l.k=="video"?!!(x.src||x.gen):l.k=="live"?!!(x.qs&&x.qs.length):l.k=="read"?!!(x.text||(x.links&&x.links.length)):!!x.prompt}
+function empty(){return `<div class="panel"><p>No content added yet for this lesson. Add it in the Contents step.</p></div>`}
+function safeUrl(u){return /^https?:\/\//i.test(u)?u:"#"}
+function vidHTML(l){const x=l.c;return `<div class="vwrap" data-ai="${x.ai=="done"?1:0}" data-title="${esc(l.t)}" data-script="${esc(x.script||"")}"><video controls playsinline src="${x.src}"></video><div class="lt"></div><div class="chip"></div><div class="cap"></div></div>${x.ai=="done"?'<p class="tag">AI edit applied: subtitles and on-screen visuals.</p>':""}`}
+function lessonBody(l,c,pvw){
+ const x=l.c||{};
+ if(!has(l))return pvw?empty():null;
+ if(l.k=="video")return x.gen&&!x.src?genHTML(x):vidHTML(l);
+ if(l.k=="live")return `<div class="panel"><h3>Live Q&amp;A</h3><p>Questions the teacher will answer in this session:</p><ol>${x.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ol><button class="btn" onclick="toast('Reminder set')">Remind me</button></div>`;
+ if(l.k=="read")return `<div class="panel">${(x.text||"").split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join("")}${(x.links||[]).length?`<p><b>Go further</b></p><ul>${x.links.map(k=>`<li><a href="${esc(safeUrl(k.u))}" target="_blank" rel="noopener">${esc(k.t)}</a></li>`).join("")}</ul>`:""}</div>`;
+ return `<div class="panel"><h3>Breakout group</h3><p>${esc(x.prompt)}</p><div class="row"><button class="btn" onclick="toast('Demo: you would join a video room')">Join a group</button></div></div>`}
+function setupAll(){setupGen();document.querySelectorAll(".vwrap").forEach(w=>{const v=w.querySelector("video"),cap=w.querySelector(".cap"),lt=w.querySelector(".lt"),chip=w.querySelector(".chip");if(w.dataset.ai!="1"){w.classList.remove("ai");return}w.classList.add("ai");lt.textContent=w.dataset.title;
+ let S=(w.dataset.script||"").match(/[^.!?\n]+[.!?]?/g)||[];S=S.map(s=>s.trim()).filter(Boolean);if(!S.length)S=[w.dataset.title];
+ const upd=()=>{const d=v.duration||0,t=v.currentTime,i=d?Math.min(S.length-1,Math.floor(t/d*S.length)):0,s=S[i];cap.textContent=s;chip.textContent=s.split(" ").slice(0,3).join(" ");lt.style.opacity=t<5?1:0;chip.style.opacity=(d&&(t/d*S.length-i)<.35)?1:0};
+ v.addEventListener("timeupdate",upd);v.addEventListener("loadedmetadata",upd);upd()})}
+function editor(l,mi,li){
+ const x=C(mi,li);
+ if(l.k=="video"){
+  if(recState&&recState.mi==mi&&recState.li==li)return `<video id="recv" class="recv" muted playsinline></video><div class="row" style="margin-top:8px"><button class="btn sm" onclick="stopRec()">Stop recording</button></div>`;
+  let h=`<div class="row" style="margin:10px 0"><button class="btn sm" onclick="startRec(${mi},${li})">Record with camera</button><button class="btn ghost sm" onclick="this.nextElementSibling.click()">${x.src?"Replace video":"Upload video"}</button><input type="file" accept="video/*" hidden onchange="upVid(this,${mi},${li})"></div>`;
+  if(x.src){
+   h+=vidHTML(l)+`<label for="s${mi}_${li}">Script or notes (used for subtitles)</label><textarea id="s${mi}_${li}" rows="3" placeholder="Type what you say in the video, one sentence at a time." oninput="C(${mi},${li}).script=this.value" onchange="create()">${esc(x.script||"")}</textarea>`;
+   if(x.ai=="working")h+=`<p class="tag" style="margin-top:12px">Editing with AI: adding subtitles and visuals…</p><div class="bar"><i class="run"></i></div>`;
+   else if(x.ai=="done")h+=`<div class="row" style="margin-top:12px;align-items:center"><span class="pill">AI edit applied</span><button class="btn ghost sm" onclick="aiSet(${mi},${li},'skip')">Undo and leave as is</button></div>`;
+   else if(x.ai=="skip")h+=`<div class="row" style="margin-top:12px;align-items:center"><span class="pill">Left as is</span><button class="btn sm" onclick="aiEdit(${mi},${li})">Edit video with AI instead</button></div>`;
+   else h+=`<div class="row" style="margin-top:12px"><button class="btn sm" onclick="aiEdit(${mi},${li})">Edit video with AI</button><button class="btn ghost sm" onclick="aiSet(${mi},${li},'skip')">Leave as is</button></div>`;
+   h+=`<p class="tag">AI editing is simulated in this demo: it adds a title card, key-point highlights and subtitles built from your script.</p>`}
+  h+=genEditor(l,mi,li,x);
+  return h}
+ if(l.k=="live")return `<label>Questions for the Q&amp;A session</label>${(x.qs||[]).map((q,i)=>`<div class="lrow"><span>${i+1}.</span><span>${esc(q)}</span><button class="btn ghost sm" onclick="rmQ(${mi},${li},${i})">Remove</button></div>`).join("")}<div class="row" style="margin-top:8px"><input type="text" id="q${mi}_${li}" placeholder="Type a question" style="flex:1;min-width:160px"><button class="btn sm" onclick="addQ(${mi},${li})">Add question</button></div>`;
+ if(l.k=="read")return `<label for="r${mi}_${li}">Lesson text</label><textarea id="r${mi}_${li}" rows="5" oninput="C(${mi},${li}).text=this.value">${esc(x.text||"")}</textarea><label>Links for further reading</label>${(x.links||[]).map((k,i)=>`<div class="lrow"><span>${esc(k.t)}</span><span class="tag">${esc(k.u)}</span><button class="btn ghost sm" onclick="rmLink(${mi},${li},${i})">Remove</button></div>`).join("")}<div class="row" style="margin-top:8px"><input type="text" id="lt${mi}_${li}" placeholder="Link title" style="flex:1;min-width:120px"><input type="text" id="lu${mi}_${li}" placeholder="https://example.com" style="flex:2;min-width:160px"><button class="btn sm" onclick="addLink(${mi},${li})">Add link</button></div>`;
+ return `<label for="g${mi}_${li}">What should the group discuss?</label><textarea id="g${mi}_${li}" rows="3" oninput="C(${mi},${li}).prompt=this.value">${esc(x.prompt||"")}</textarea>`}
+function contentsHTML(){
+ let n=0,t=0;draft.mods.forEach(m=>m.l.forEach(l=>{t++;if(has(l))n++}));
+ return `<h3>Create your lesson content</h3><p class="tag">${n} of ${t} lessons have content. Fill in each lesson below.</p>`+draft.mods.map((m,mi)=>m.l.length?`<h4 class="mod">${esc(m.t)}</h4>`+m.l.map((l,li)=>`<div class="ed"><div class="row" style="align-items:center"><span class="ic">${ICON[l.k]}</span><b>${esc(l.t)}</b><span class="tag">${LABEL[l.k]}</span>${has(l)?'<span class="pill">Ready</span>':""}</div>${editor(l,mi,li)}</div>`).join(""):"").join("")}
+function previewHTML(){
+ const L=draft.mods.flatMap(m=>m.l.map(l=>({...l,mod:m.t})));
+ if(pv>=L.length)pv=0;const l=L[pv];let n=0;
+ const side=draft.mods.map(m=>m.l.length?`<div class="mod">${esc(m.t)}</div>`+m.l.map(x=>{const i=n++;return `<button class="item ${i==pv?"on":""}" onclick="pv=${i};create()"><span class="ic">${has(x)?ICON[x.k]:"–"}</span><span style="flex:1"><span style="display:block">${esc(x.t)}</span><span class="tag">${LABEL[x.k]}</span></span></button>`}).join(""):"").join("");
+ return `<h3>Preview as a learner</h3><p class="tag">This is what learners will see. Click through every lesson.</p><div class="prev"><aside class="side"><div class="panel">${side}</div></aside><section><p class="tag" style="margin:0">${esc(l.mod)}</p><h3>${esc(l.t)}</h3>${lessonBody(l,null,true)}<div class="row" style="margin:12px 0">${pv>0?`<button class="btn ghost sm" onclick="pv--;create()">Previous</button>`:""}${pv<L.length-1?`<button class="btn ghost sm" onclick="pv++;create()">Next lesson</button>`:""}</div><p class="tag">Learners also get a comment thread under each lesson.</p></section></div>`}
+function readFile(f,cb){if(f.size>40e6){toast("Choose a video under 40 MB for this demo");return}const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
+function upVid(inp,mi,li){const f=inp.files[0];if(!f)return;readFile(f,u=>{const c=C(mi,li);c.src=u;c.ai=null;c.gen=null;create()})}
+async function startRec(mi,li){try{const s=await navigator.mediaDevices.getUserMedia({video:true,audio:true});const ch=[];const mr=new MediaRecorder(s);mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());const b=new Blob(ch,{type:mr.mimeType||"video/webm"});const r=new FileReader();r.onload=()=>{const c=C(mi,li);c.src=r.result;c.ai=null;c.gen=null;recState=null;recObj=null;create()};r.readAsDataURL(b)};recState={mi,li,s};recObj=mr;create();mr.start()}catch(e){recState=null;toast("Camera unavailable here. Upload a video instead.")}}
+function stopRec(){if(recObj)recObj.stop()}
+function attachRec(){const v=$("#recv");if(v&&recState){v.srcObject=recState.s;v.play()}}
+function aiEdit(mi,li){const c=C(mi,li);c.ai="working";create();setTimeout(()=>{if(c.ai=="working"){c.ai="done";if(location.hash=="#create"&&step==2)create();toast("AI edit applied")}},2700)}
+function aiSet(mi,li,v){C(mi,li).ai=v;create()}
+function addQ(mi,li){const i=$("#q"+mi+"_"+li),v=i.value.trim();if(!v)return;const c=C(mi,li);(c.qs=c.qs||[]).push(v);create()}
+function rmQ(mi,li,i){C(mi,li).qs.splice(i,1);create()}
+function addLink(mi,li){const t=$("#lt"+mi+"_"+li).value.trim(),u=$("#lu"+mi+"_"+li).value.trim();if(!t||!/^https?:\/\//i.test(u)){toast("Add a title and a link starting with https://");return}const c=C(mi,li);(c.links=c.links||[]).push({t,u});create()}
+function rmLink(mi,li,i){C(mi,li).links.splice(i,1);create()}
+let GEN={},gid=0,gt=[];
+function priceLine(c){const p='£'+c.price;if(c.model=='month')return p+' per month · '+c.dur+' '+c.unit;if(c.model=='week')return p+' per week · '+c.dur+' '+c.unit;return c.dur?p+' total · '+c.dur+' '+c.unit:p}
+function sumText(){const d=draft,wk=d.unit=='months'?d.dur*4.345:d.dur,mo=d.unit=='months'?d.dur:d.dur/4.345;let t,txt;
+ if(d.model=='total'){t=d.price;txt=`Learners pay £${d.price} once for a ${d.dur}-${d.unit.slice(0,-1)} course.`}
+ else{const n=Math.ceil(d.model=='week'?wk:mo);t=d.price*n;txt=`Learners are billed £${d.price} every ${d.model} for ${d.dur} ${d.unit}: ${n} payment${n>1?'s':''}.`}
+ return `${txt}<br><b>Total per learner: £${t.toFixed(2)}</b> · You earn about £${(t*.9).toFixed(2)} after the 10% fee.`}
+function priceSum(){const e=$('#psum');if(e)e.innerHTML=sumText()}
+function priceHTML(){const d=draft,sel=(a,b)=>a==b?'selected':'';
+ return `<h3>Duration and pricing</h3><label for='du'>Course duration</label><div class='row'><input type='number' id='du' min='1' value='${d.dur}' style='max-width:120px' oninput='draft.dur=Math.max(1,+this.value||1);priceSum()'><select id='un' style='max-width:160px' onchange='draft.unit=this.value;priceSum()' aria-label='Duration unit'><option value='weeks' ${sel(d.unit,'weeks')}>weeks</option><option value='months' ${sel(d.unit,'months')}>months</option></select></div>
+<label for='md'>How do you want to charge?</label><select id='md' onchange='draft.model=this.value;create()'><option value='total' ${sel(d.model,'total')}>One total price</option><option value='month' ${sel(d.model,'month')}>Per month</option><option value='week' ${sel(d.model,'week')}>Per week</option></select>
+<label for='p'>${d.model=='total'?'Total price':d.model=='month'?'Price per month':'Price per week'} in £</label><input type='number' id='p' min='0' value='${d.price}' style='max-width:160px' oninput='draft.price=+this.value||0;priceSum()'>
+<div class='panel' id='psum' style='margin-top:14px;background:var(--soft)'>${sumText()}</div><p class='tag' style='margin-top:12px'>Pantheon keeps 10% to cover payments and hosting. You keep the rest, paid out weekly to your bank account.</p>`}
+function makeSlides(text,o,title){
+ const S=(text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[]).map(s=>s.trim()).filter(s=>s.length>3);
+ const n=Math.max(3,Math.min(14,Math.round(o.target)));const per=Math.max(1,Math.ceil(S.length/n));const out=[];
+ if(o.title)out.push({k:'title',h:title||'Lesson overview',say:'Welcome to this lesson.'});
+ for(let i=0;i<S.length;i+=per){const g=S.slice(i,i+per);const h=g[0].replace(/[.!?]+$/,'').split(' ').slice(0,7).join(' ');
+  out.push({k:'s',h,b:g.slice(0,o.bullets).map(s=>s.length>120?s.slice(0,117).trim()+'…':s),say:g.join(' ')})}
+ if(o.summary)out.push({k:'s',h:'Key takeaways',b:out.filter(s=>s.k=='s').slice(0,5).map(s=>s.h),say:'Let’s recap the main points.'});
+ if(o.quiz){const f=out.find(s=>s.k=='s');out.push({k:'q',h:'Check your understanding',b:['Can you explain: '+(f?f.h:'the main idea')+'?'],say:'Pause and try to answer this question.'})}
+ return out}
+function genHTML(x){const id='g'+(++gid);GEN[id]=x.gen;return `<div class='gp th-${x.gen.theme}' data-gid='${id}'><div class='gs'></div>${x.gen.style=='video'?'<div class="gcap"></div>':''}<div class='gc'><button class='btn sm' data-a='pp'>Play</button><button class='btn ghost sm' data-a='pv'>Previous</button><button class='btn ghost sm' data-a='nx'>Next</button><span class='tag gn'></span></div></div>`}
+function setupGen(){gt.forEach(clearInterval);gt=[];document.querySelectorAll('.gp').forEach(el=>{const g=GEN[el.dataset.gid],S=g.slides;let i=0,play=false;const st=el.querySelector('.gs'),cp=el.querySelector('.gcap'),n=el.querySelector('.gn'),pp=el.querySelector('[data-a=pp]');
+ const r=()=>{const s=S[i];st.innerHTML=s.k=='title'?`<h2>${esc(s.h)}</h2>`:`<h3>${esc(s.h)}</h3><ul>${s.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`;if(cp)cp.textContent=s.say;n.textContent=(i+1)+' / '+S.length;pp.textContent=play?'Pause':'Play'};
+ el.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(a=='pp'){play=!play;if(play&&i==S.length-1)i=0}else if(a=='nx'&&i<S.length-1)i++;else if(a=='pv'&&i>0)i--;else return;r()});
+ gt.push(setInterval(()=>{if(!play)return;if(i<S.length-1)i++;else play=false;r()},5000));r()})}
+function genEditor(l,mi,li,x){const k=mi+'_'+li;
+ let h=`<div class='gbox'><b>Generate a video from text</b><p class='tag' style='margin:4px 0 8px'>Paste lesson notes, an article or a transcript, or upload a text file. Pantheon turns it into a presentation or an educational video.</p><textarea id='gt${k}' rows='6' aria-label='Text to turn into a video' placeholder='Paste a large amount of text here' oninput='C(${mi},${li}).genText=this.value'>${esc(x.genText||'')}</textarea><div class='row' style='margin-top:8px'><select id='gs${k}' aria-label='Video style' style='max-width:200px'><option value='video' ${x.genStyle!='pres'?'selected':''}>Educational video</option><option value='pres' ${x.genStyle=='pres'?'selected':''}>Presentation</option></select><button class='btn sm' onclick='genMake(${mi},${li})'>${x.gen?'Regenerate':'Generate video'}</button><button class='btn ghost sm' onclick='this.nextElementSibling.click()'>Upload text file</button><input type='file' accept='.txt,.md,text/plain' hidden onchange='upTxt(this,${mi},${li})'></div>`;
+ if(x.genState=='working')h+=`<p class='tag' style='margin-top:12px'>Generating your video: writing slides and narration…</p><div class='bar'><i class='run'></i></div>`;
+ else if(x.gen&&!x.src)h+=`<div style='margin-top:14px'>${genHTML(x)}</div><label for='gp${k}'>Tailor the video with a prompt</label><div class='row'><input type='text' id='gp${k}' placeholder='e.g. Make it shorter, use a green theme and add a quiz question' style='flex:1;min-width:200px'><button class='btn sm' onclick='genTailor(${mi},${li})'>Update video</button></div>${x.gen.log.length?`<ul class='tag'>${x.gen.log.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}<div class='row' style='margin-top:8px'><button class='btn ghost sm' onclick='C(${mi},${li}).gen=null;create()'>Remove generated video</button></div>`;
+ return h+`<p class='tag'>Demo: slides are built from your text by simple rules, not by a real AI video model. Prompts it understands: shorter, more detail, summary, quiz question, no title slide, narrated video, presentation, and a colour (blue, green, purple, warm, dark).</p></div>`}
+function upTxt(inp,mi,li){const f=inp.files[0];if(!f)return;if(f.size>2e6){toast('Choose a text file under 2 MB');return}const r=new FileReader();r.onload=()=>{C(mi,li).genText=r.result;create()};r.readAsText(f)}
+function genMake(mi,li){const c=C(mi,li),t=($('#gt'+mi+'_'+li).value||'').trim(),cnt=t.split(/[.!?]+/).filter(s=>s.trim().length>3).length;c.genText=t;
+ if(cnt<3){toast('Add a longer text: at least three sentences');return}
+ c.genStyle=$('#gs'+mi+'_'+li).value;c.genState='working';c.src=null;c.ai=null;create();
+ setTimeout(()=>{const o={target:cnt/3,bullets:3,summary:false,quiz:false,title:true};c.gen={style:c.genStyle,theme:'indigo',o,title:draft.mods[mi].l[li].t,log:[]};c.gen.slides=makeSlides(t,o,c.gen.title);c.genState=null;if(location.hash=='#create'&&step==2)create();toast('Video generated')},2500)}
+function genTailor(mi,li){const c=C(mi,li),g=c.gen,p=$('#gp'+mi+'_'+li).value.trim().toLowerCase();if(!p)return;const o=g.o,log=[];
+ if(/short|concise|brief|fewer/.test(p)){o.target=Math.max(3,o.target*.6);o.bullets=2;log.push('shorter, two points per slide')}
+ if(/detail|longer|thorough|in depth/.test(p)){o.target=Math.min(14,o.target*1.5);o.bullets=4;log.push('more detail')}
+ if(/summary|recap|takeaway/.test(p)){o.summary=true;log.push('summary slide')}
+ if(/quiz|question|test/.test(p)){o.quiz=true;log.push('quiz question')}
+ if(/no title|skip intro/.test(p)){o.title=false;log.push('no title slide')}
+ const th=[[/dark|black/,'dark'],[/green|forest|calm/,'forest'],[/purple|plum/,'plum'],[/warm|orange|friendly/,'warm'],[/blue|indigo|professional/,'indigo']].find(a=>a[0].test(p));if(th){g.theme=th[1];log.push(th[1]+' theme')}
+ if(/narrat|video/.test(p)){g.style='video';log.push('narrated video')}else if(/presentation|slides/.test(p)){g.style='pres';log.push('presentation')}
+ if(!log.length){toast('Try: make it shorter, add a quiz question, use a green theme');return}
+ g.slides=makeSlides(c.genText,o,g.title);g.log.push(p+' → '+log.join(', '));create()}
+function addL(mi){const t=$("#t"+mi).value.trim();if(!t){toast("Give the lesson a title first");return}draft.mods[mi].l.push({t,k:$("#k"+mi).value,d:"New",c:{}});create()}
+function nextStep(){
+ if(step==0&&(!draft.title.trim()||!draft.name.trim())){toast("Add your name and a course title");return}
+ if(step==1&&!draft.mods.some(m=>m.l.length)){toast("Add at least one lesson");return}
+ step++;create()}
+function publish(){
+ courses.push({id:Date.now(),title:draft.title,creator:draft.name,price:draft.price,model:draft.model,dur:draft.dur,unit:draft.unit,blurb:draft.blurb||"A new course on Pantheon.",mods:draft.mods.filter(m=>m.l.length)});
+ draft=null;step=0;toast("Published. Your course is live.");location.hash="home"}
+
+function route(){
+ const h=(location.hash||"#home").slice(1);
+ ["home","learn","create"].forEach(k=>$("#n-"+k).classList.toggle("on",k==h));
+ ({home,learn,create}[h]||home)();window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script></body></html>
